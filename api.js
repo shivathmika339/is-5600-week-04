@@ -10,17 +10,26 @@ function handleRoot (req, res) {
   res.sendFile(path.join(__dirname, '/index.html'));
 }
 
+// api.js
+
 /**
- * List all products using Products service
+ * List all products
  * @param {object} req
- * @param {object} req
+ * @param {object} res
  */
 async function listProducts (req, res) {
+
+  // Extract the limit and offset query parameters
+  const { offset = 0, limit = 25 } = req.query
+
   try {
-    const productList = await Products.list();  // ← NEW: call service instead of reading file
-    res.json(productList);
+    // Pass the limit and offset to the Products service
+    res.json(await Products.list({
+      offset: Number(offset),
+      limit: Number(limit)
+    }))
   } catch (err) {
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: err.message })
   }
 }
 
