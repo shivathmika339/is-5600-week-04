@@ -2,6 +2,7 @@ const fs = require('fs').promises
 const path = require('path')
 const express = require('express')
 const api = require('./api')
+const middleware = require('middleware')
 
 
 // Set the port
@@ -10,11 +11,11 @@ const port = process.env.PORT || 3000
 const app = express()
 // Register the public directory
 app.use(express.static(__dirname + '/public'));
-// register the routes
-app.get('/products', listProducts)
-app.get('/', handleRoot);
+// Register our upcoming middleware
+app.use(middleware.cors)
 app.get('/', api.handleRoot)
 app.get('/products', api.listProducts)
+app.get('/products/:id', api.getProduct)
 // app.js
 
 // Boot the server
@@ -80,3 +81,4 @@ async function getProduct (req, res, next) {
     res.status(500).json({ error: err.message })
   }
 }
+
