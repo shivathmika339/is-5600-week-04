@@ -3,6 +3,7 @@ const path = require('path')
 const express = require('express')
 const api = require('./api')
 const middleware = require('middleware')
+const bodyParser = require('body-parser')
 
 
 // Set the port
@@ -13,9 +14,12 @@ const app = express()
 app.use(express.static(__dirname + '/public'));
 // Register our upcoming middleware
 app.use(middleware.cors)
+app.use(middleware.cors)
+app.use(bodyParser.json())
 app.get('/', api.handleRoot)
 app.get('/products', api.listProducts)
 app.get('/products/:id', api.getProduct)
+app.post('/products', api.createProduct)
 // app.js
 
 // Boot the server

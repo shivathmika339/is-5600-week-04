@@ -1,6 +1,7 @@
 // api.js
 const path = require('path')
 const Products = require('./products')
+
  /**
  * Handle the root route
  * @param {object} req
