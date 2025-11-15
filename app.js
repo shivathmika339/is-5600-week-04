@@ -20,6 +20,12 @@ app.get('/', api.handleRoot)
 app.get('/products', api.listProducts)
 app.get('/products/:id', api.getProduct)
 app.post('/products', api.createProduct)
+// DELETE a product
+app.delete('/products/:id', api.deleteProduct);
+
+// UPDATE (PUT) a product
+app.put('/products/:id', api.updateProduct);
+
 // app.js
 
 // Boot the server
