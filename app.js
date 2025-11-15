@@ -16,6 +16,8 @@ app.use(express.static(__dirname + '/public'));
 app.use(middleware.cors)
 app.use(middleware.cors)
 app.use(bodyParser.json())
+app.use(express.json());
+
 app.get('/', api.handleRoot)
 app.get('/products', api.listProducts)
 app.get('/products/:id', api.getProduct)
