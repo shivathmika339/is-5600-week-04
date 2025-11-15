@@ -89,9 +89,31 @@ async function createProduct (req, res) {
   res.json(req.body)
 }
 
+/**
+ * Delete a product
+ */
+async function deleteProduct (req, res) {
+  const { id } = req.params;
+  console.log(`Product ${id} deleted`);
+  return res.status(202).json({ message: `Product ${id} deleted` });
+}
+
+/**
+ * Update a product
+ */
+async function updateProduct (req, res) {
+  const { id } = req.params;
+  const updatedData = req.body;
+
+  console.log(`Product ${id} updated with data:`, updatedData);
+  return res.status(200).json({ message: `Product ${id} updated` });
+}
+
 module.exports = {
   handleRoot,
   listProducts,
   getProduct,
-  createProduct
+  createProduct,
+  deleteProduct,
+  updateProduct
 }
