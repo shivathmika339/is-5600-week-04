@@ -1,6 +1,6 @@
 // api.js
 const path = require('path')
-
+const Products = require('./products')
  /**
  * Handle the root route
  * @param {object} req
@@ -11,22 +11,16 @@ function handleRoot (req, res) {
 }
 
 /**
- * List all products
+ * List all products using Products service
  * @param {object} req
- * @param {object} res
+ * @param {object} req
  */
 async function listProducts (req, res) {
-  // Add CORS headers
-  res.setHeader('Access-Control-Allow-Origin', '*')
-  
-  // Read the products file
-  const productsFile = path.join(__dirname, 'data/full-products.json')
-  
   try {
-    const data = await fs.readFile(productsFile)
-    res.json(JSON.parse(data))
+    const productList = await Products.list();  // ← NEW: call service instead of reading file
+    res.json(productList);
   } catch (err) {
-    res.status(500).json({ error: err.message })
+    res.status(500).json({ error: err.message });
   }
 }
 
