@@ -6,7 +6,9 @@ const productsFile = path.join(__dirname, 'data/full-products.json')
 
 module.exports = {
   list, 
-  get
+  get,
+  deleteProduct,
+  updateProduct
 }
 
 
@@ -52,10 +54,4 @@ async function deleteProduct(id) {
 async function updateProduct(id, data) {
   console.log(`Updating product ${id} with data:`, data);
   return { id, ...data };
-}
-module.exports = { 
-    list,
-    get,
-    deleteProduct,
-    updateProduct
 }
