@@ -14,7 +14,6 @@ const app = express()
 app.use(express.static(__dirname + '/public'));
 // Register our upcoming middleware
 app.use(middleware.cors)
-app.use(middleware.cors)
 app.use(bodyParser.json())
 app.use(express.json());
 
