@@ -43,3 +43,19 @@ async function get (id) {
    // If no product is found, return null
   return null;
 }
+
+async function deleteProduct(id) {
+  console.log(`Deleting product with id: ${id}`);
+  return true;
+}
+
+async function updateProduct(id, data) {
+  console.log(`Updating product ${id} with data:`, data);
+  return { id, ...data };
+}
+module.exports = { 
+    list,
+    get,
+    deleteProduct,
+    updateProduct
+}
